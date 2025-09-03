@@ -1,0 +1,303 @@
+:root {
+    --bg: #0b1020;
+    --card: #121935;
+    --muted: #94a3b8;
+    --text: #e2e8f0;
+    --accent: #7c3aed;
+    --chip: #1f2a55;
+    --border: #22305f;
+  }
+  
+  * {
+    box-sizing: border-box;
+  }
+  
+  html, body {
+    height: 100%;
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+  
+  /* Layout */
+  .container {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  
+  @media (max-width: 1000px) {
+    .container {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  }
+  
+  /* Header */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    position: sticky;
+    top: 0;
+    background: rgba(11,16,32,0.6);
+    backdrop-filter: blur(6px);
+    z-index: 10;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  
+  .logo {
+    font-weight: 700;
+    font-size: 18px;
+  }
+  
+  .status {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  
+  .actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  
+  /* Buttons */
+  button {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  button:hover {
+    transform: translateY(-2px) scale(1.02);
+    filter: brightness(1.1);
+  }
+  
+  button:active {
+    transform: translateY(1px) scale(0.98); /* ✅ translate fix */
+  }
+  
+  button.secondary {
+    background: #0f172a;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  
+  button.ghost {
+    background: transparent;
+    border: 1px dashed var(--border);
+    color: var(--text);
+  }
+  
+  .demo-btn {
+    background: #2563eb;
+    color: #fff;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  
+  /* Inputs */
+  label {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 8px;
+    display: block;
+  }
+  
+  input, textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #0f162f;
+    color: var(--text);
+    font-size: 14px;
+  }
+  
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+  
+  /* Resume */
+  .resume {
+    padding: 20px;
+    border-radius: 12px;
+    background: #0e1530;
+    min-height: 300px;
+  }
+  
+  .resume .name {
+    font-size: 24px;
+    font-weight: 700;
+  }
+  
+  .resume .title {
+    color: #c7d2fe;
+    margin-top: 4px;
+    font-weight: 500;
+  }
+  
+  .resume .contact {
+    font-size: 14px;
+    margin-top: 6px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  
+  .section {
+    margin-top: 18px;
+  }
+  
+  .section h3 {
+    font-size: 15px;
+    color: #a5b4fc;
+    margin-bottom: 8px;
+  }
+  
+  .skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .chip {
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: var(--chip);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    transition: all 0.2s ease;
+  }
+  
+  .chip:hover {
+    background: #4f46e5;
+    color: #fff;
+    transform: scale(1.05);
+  }
+  
+  .bullets {
+    display: grid;
+    gap: 6px;
+  }
+  
+  .bullets .item {
+    padding-left: 14px;
+    position: relative;
+    font-size: 14px;
+  }
+  
+  .bullets .item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 6px;
+    height: 6px;
+    background: #93c5fd;
+    border-radius: 50%;
+  }
+  
+  /* Footer hint */
+  .footer-hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+  
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+  }
+  
+  /* Toolbar */
+  .toolbar {
+    display: flex;
+    gap: 10px;
+    padding: 12px;
+    border-top: 1px solid var(--border);
+  }
+  
+
+
+
+/* PLANSHET VA KICHIK EKRANLAR UCHUNNNN */
+
+@media (max-width: 1000px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .actions {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+}
+
+/* Telefonlar (kichikroq 600px gacha) */
+@media (max-width: 600px) {
+    body {
+        font-size: 14px;
+    }
+
+    .card {
+        border-radius: 10px;
+        padding: 10px;
+    }
+
+    .pane {
+        padding: 12px;
+    }
+
+    input,
+    textarea {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .row {
+        grid-template-columns: 1fr;
+    }
+
+    .resume .name {
+        font-size: 22px;
+    }
+
+    .resume .title {
+        font-size: 16px;
+    }
+}

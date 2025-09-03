@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Resume Builder</title>
+
+  <!-- Inter font qo‘shildi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div>
+      <div class="logo">AI Resume Builder</div>
+      <div class="status" id="status">Autosave: idle</div>
+    </div>
+    <div class="actions">
+      <button class="secondary" id="clearBtn">Reset</button>
+      <button id="generateBtn">Generate Resume</button>
+      <button class="ghost" id="downloadBtn">Download PDF</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- LEFT -->
+    <section class="left card">
+      <div class="pane-title">Inputs</div>
+      <div class="pane">
+        <label for="name">Full Name</label>
+        <input id="name" placeholder="Javohir Ganiyev" />
+
+        <label for="role">Headline / Role</label>
+        <input id="role" placeholder="Frontend Developer" />
+
+        <label for="email">Email</label>
+        <input id="email" placeholder="you@example.com" />
+
+        <label for="phone">Phone</label>
+        <input id="phone" placeholder="+998 90 000 00 00" />
+
+        <label for="location">Location</label>
+        <input id="location" placeholder="Tashkent, UZ" />
+
+        <label for="website">Website</label>
+        <input id="website" placeholder="https://your-site.uz" />
+
+        <label for="github">GitHub</label>
+        <input id="github" placeholder="github.com/username" />
+
+        <label for="summary">Professional Summary</label>
+        <textarea id="summary"></textarea>
+
+        <label for="skills">Skills (comma separated)</label>
+        <input id="skills" placeholder="HTML, CSS, JavaScript" />
+
+        <label for="experience">Experience</label>
+        <textarea id="experience"></textarea>
+
+        <label for="education">Education</label>
+        <textarea id="education"></textarea>
+
+        <label for="languages">Languages</label>
+        <textarea id="languages"></textarea>
+
+        <div class="row">
+          <div class="footer-hint">Tip: Avval oddiy CV yozib ko‘ring.</div>
+          <button id="demoBtn" class="demo-btn">🚀 Demo Data</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT -->
+    <section class="right card">
+      <div class="pane-title">Preview</div>
+      <div class="pane">
+        <div class="resume" id="resume">
+          <div class="name" id="outName">Your Name</div>
+          <div class="title" id="outRole">Your Role</div>
+          <div class="contact" id="outContact">you@example.com · +000 · City</div>
+
+          <div class="section">
+            <h3>Summary</h3>
+            <div class="summary" id="outSummary">Short summary will appear here.</div>
+          </div>
+
+          <div class="section">
+            <h3>Skills</h3>
+            <div class="skills" id="outSkills"></div>
+          </div>
+
+          <div class="section">
+            <h3>Experience</h3>
+            <div class="bullets" id="outExperience"></div>
+          </div>
+
+          <div class="section">
+            <h3>Education</h3>
+            <div class="bullets" id="outEducation"></div>
+          </div>
+
+          <div class="section">
+            <h3>Languages</h3>
+            <div class="bullets" id="outLanguages"></div>
+          </div>
+        </div>
+      </div>
+      <!-- ✅ oldingi xatolik: secondar → toolbar -->
+      <div class="toolbar">
+        <button id="copyText" class="secondary"> 🚀Copy as Text</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
